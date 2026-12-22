@@ -148,9 +148,10 @@ $var=$val"
   #   *.html: prerendered pages (e.g. /login title contains BRANDING_APP_NAME)
   #   *.rsc: RSC payloads with the same inlined values
   #   *.body: metadata-route bodies, e.g. manifest.webmanifest.body (PWA name)
+  #   *.css: font/media URLs carrying ?dpl=__NEXT_PUBLIC_DEPLOYMENT_ID__
   # shellcheck disable=SC2086
   find $SUBST_PATHS -type f \
-        \( -name '*.js' -o -name '*.json' -o -name '*.html' -o -name '*.rsc' -o -name '*.body' \) \
+        \( -name '*.js' -o -name '*.json' -o -name '*.html' -o -name '*.rsc' -o -name '*.body' -o -name '*.css' \) \
         -exec grep -l "__NEXT_PUBLIC_" {} + 2>/dev/null \
     | tr '\n' '\0' \
     | xargs -0 -r sed -i \

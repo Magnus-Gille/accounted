@@ -258,6 +258,10 @@ describe('docker/docker-entrypoint.sh: runtime deployment id', () => {
       path.join(next, 'server/app/login.html'),
       '<html data-dpl-id="__NEXT_PUBLIC_DEPLOYMENT_ID__"><script src="/_next/static/chunks/09c7255uwnseb.js?dpl=__NEXT_PUBLIC_DEPLOYMENT_ID__">',
     )
+    writeFileSync(
+      path.join(next, 'static/chunks/2eyjthcy8qxi7.css'),
+      '@font-face{src:url(../media/font.woff2?dpl=__NEXT_PUBLIC_DEPLOYMENT_ID__)}',
+    )
     const script = path.join(root, 'substitute.sh')
     writeFileSync(script, substituteSection(root))
     // bash, not dash: the image's busybox ash has the ${v//x/y} expansion sed_esc uses.
@@ -275,6 +279,7 @@ describe('docker/docker-entrypoint.sh: runtime deployment id', () => {
       id,
       chunk: readFileSync(path.join(next, 'static/chunks/09c7255uwnseb.js'), 'utf8'),
       html: readFileSync(path.join(next, 'server/app/login.html'), 'utf8'),
+      css: readFileSync(path.join(next, 'static/chunks/2eyjthcy8qxi7.css'), 'utf8'),
     }
   }
 
@@ -290,6 +295,9 @@ describe('docker/docker-entrypoint.sh: runtime deployment id', () => {
     expect(before.html).toContain(`?dpl=${before.id}"`)
     expect(after.html).toContain(`?dpl=${after.id}"`)
     expect(after.html).not.toContain('__NEXT_PUBLIC_')
+    expect(before.css).toContain(`?dpl=${before.id})`)
+    expect(after.css).toContain(`?dpl=${after.id})`)
+    expect(after.css).not.toContain('__NEXT_PUBLIC_')
   })
 
   it('keeps the id stable across restarts with unchanged values', () => {
